@@ -1,3 +1,13 @@
+---
+title: Bio-Informatician Sandbox
+emoji: 🧬
+colorFrom: red
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Bio-Informatician Sandbox
 
 ## WHAT THIS IS
