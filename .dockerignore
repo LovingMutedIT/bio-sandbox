@@ -1,0 +1,38 @@
+# Secret files — never include in Docker image
+.env
+*.env
+.env.example
+.env.local
+
+# Git directory
+.git
+.gitignore
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+
+# Virtual environments (but NOT env/ source code)
+venv/
+.venv/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor files
+.vscode/
+.idea/
+
+# Scores output (generated at runtime, not needed in image)
+scores.json
+
+# This file itself
+.dockerignore
+
+# Docs (not needed at runtime)
+README.md

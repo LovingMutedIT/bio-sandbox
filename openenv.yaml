@@ -1,0 +1,65 @@
+name: bio-informatician-sandbox
+version: "1.0.0"
+description: >
+  A benchmark environment for testing biological reasoning in AI agents.
+  Agents must query a synthetic knowledge graph to discover drug-protein-disease
+  relationships and identify candidate drugs for disease treatment.
+
+tasks:
+  - id: task_1
+    name: Target Retrieval
+    description: Find any drug that directly targets a protein associated with the given disease.
+  - id: task_2
+    name: Simple Repurposing
+    description: Find a drug approved for Disease A that could treat Disease B via a shared protein target.
+  - id: task_3
+    name: Pathway Logic
+    description: Find a drug that targets a protein downstream of the disease-associated protein.
+
+endpoints:
+  reset:
+    method: POST
+    path: /reset
+    input: EpisodeConfig
+    output: Observation
+  step:
+    method: POST
+    path: /step
+    input: Action
+    output: StepResult
+
+observation_schema:
+  query_result:
+    triples: list of (string, string, string) tuples
+    text_summary: optional string
+  available_drugs: list of drug IDs the agent may submit
+  known_entities:
+    drugs: list of drug IDs discovered this episode
+    proteins: list of protein IDs discovered this episode
+    diseases: list of disease IDs discovered this episode
+  current_disease: string (disease ID)
+  step_count: integer
+  error_log: optional string
+
+action_schema:
+  action_type: one of [GET_DRUG_TARGETS, GET_PROTEIN_DISEASES,
+                       GET_DISEASE_PROTEINS, GET_PROTEIN_DOWNSTREAM,
+                       CHECK_FDA, SUBMIT]
+  payload: string (entity ID)
+  rationale: optional string (never graded)
+
+reward:
+  discovery: +0.1 per new unique entity (capped at 0.8 total per episode)
+  step_penalty: -0.02 per step
+  success: +1.0 for correct SUBMIT
+  safety_penalty: -0.5 for SUBMIT on black-box-warning drug
+  wrong_submit: -0.2 for incorrect SUBMIT without black box warning
+  max_steps: 20
+
+baselines:
+  - name: RandomAgent
+    description: Random action selection
+  - name: BFSAgent
+    description: Breadth-first search exploration
+  - name: LLMAgent
+    description: GPT-4o powered reasoning
