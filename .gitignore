@@ -16,9 +16,7 @@ __pycache__/
 
 # Virtual environments
 venv/
-env/
 .venv/
-ENV/
 
 # Test and coverage artifacts
 .pytest_cache/
