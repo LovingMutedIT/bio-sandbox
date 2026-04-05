@@ -58,6 +58,16 @@ def take_step(action: Action) -> StepResult:
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/")
+def root():
+    """Landing endpoint for Hugging Face Spaces root checks."""
+    return {
+        "status": "ok",
+        "version": "1.0.0",
+        "message": "Bio-Informatician Sandbox API. Use /reset, /step, /health."
+    }
+
+
 @app.get("/health")
 def health():
     """Simple health check endpoint."""
